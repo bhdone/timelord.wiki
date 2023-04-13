@@ -59,7 +59,7 @@ cmake .. -DCMAKE_EXPORT_COMPILE_COMMANDS=1 -DCMAKE_BUILD_TYPE=Debug -DBUILD_TEST
 
 * `-j5` in `make -j5` refers to how many threads are used to compile, usually plus 1 for the number of your cpu cores.
 
-* After the execution is complete, you will find an executable file named `timelord` in the build path, enter `./timelord --help` to get information.
+* After the execution is complete, you will find an executable file named `timelord` in the build path, enter `./timelord --help` to get help information.
 
 ### Compile and install Chia's vdf_client
 

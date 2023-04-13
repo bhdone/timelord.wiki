@@ -63,7 +63,35 @@ cmake .. -DCMAKE_EXPORT_COMPILE_COMMANDS=1 -DCMAKE_BUILD_TYPE=Debug -DBUILD_TEST
 
 ### Compile and install Chia's vdf_client
 
+1. Clone the repo locally: `git clone https://github.com/chia-network/chiavdf`
+
+2. Install third-party libraries
+
+chiavdf uses two c/c++ libraries: gmp and boost, you need to install these two libraries separately in the system.
+
+*Debian/Ubuntu*
+
+```bash
+apt install libgmp-dev libboost-all-dev --yes
+```
+
+*macOS*
+
+```bash
+brew install gmp boost
+```
+
+3. Switch to the root directory of the repo and execute the compile command
+
+```bash
+cd src && make -f Makefile.vdf-client
+```
+
+After compiling, you can find an executable file named `vdf_client` in the `chiavdf/src` directory, and you can copy it to the `/usr/local/bin` directory.
+
 ### Run
+
+After the above is ready, you can start Timelord.
 
 ## Windows
 

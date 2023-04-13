@@ -125,10 +125,46 @@ After Timelord receives the certificate request, it will start Chia's vdf_client
 
 ## Windows
 
+The vdf_client cannot be compiled under native Windows, but we provide a Docker image. Or you can also install WSL under Windows, choose the Debian/Ubuntu distribution, and refer to the above Linux compilation and installation instructions.
+
 # Install with Docker
+
+Under all operating systems, you can run Timelord by running the Docker image, make sure that Docker is correctly installed in the system and the Docker service is enabled.
 
 ## Pull from docker hub
 
+Download the compiled Timelord docker image to the local:
+
+```bash
+docker pull bhdone/timelord
+```
+
 ## Run
 
+Run the following command to start Timelord locally through Docker. This command will listen to `127.0.0.1:19191` and connect to the RPC service of the local BitcoinHD to obtain the challenge and related information.
+
+```bash
+docker run --add-host host.docker.internal:host-gateway -p 127.0.0.1:19191:19191 \
+     -it bhdone/timelord /timelord --rpc=http://host.docker.internal:18732 \
+     --rpc-user=hello --rpc-password=world \
+     --vdf_client-path=/vdf_client \
+     --bind=0.0.0.0 --port=19191
+```
+
 # Speed test
+
+When vdf_client obtains time proof, the basic unit is iteration. Every time a miner obtains a PoS, the BHD consensus will calculate how many iterations should be calculated. The proof of the calculation will be recorded on block chain.
+
+Because the each of the CPU speed is different, resulting in the same number of iterations, the time to get the time proof is also different. Generally speaking, on a popular CPU, the number of vdf calculations per second can reach 200k ips. If the calculation speed on your computer is lower than 100k ips, don't run Timelord. The faster you run vdf, the more advantage you have, but this advantage can only be reflected in the competition among miners with similar netspace.
+
+## Use the vdf_bench command
+
+Execute the command below to test the vdf execution speed. Note that the vdf_bench command is in the same directory as vdf_client.
+
+```bash
+vdf_bench squash_asm 1000000
+```
+
+## Use Docker images
+
+If you use docker, you can run `docker run bhdone/timelord /vdf_bench squash_asm 1000000` to get the test results.

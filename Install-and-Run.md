@@ -91,7 +91,37 @@ After compiling, you can find an executable file named `vdf_client` in the `chia
 
 ### Run
 
-After the above is ready, you can start Timelord.
+After all the above steps are ready, you can start Timelord. Timelord needs to connect to BitcoinHD's RPC service to obtain the latest challenge on the current blockchain, and it will also listen to a specific port to allow Miner clients to connect to obtain time proofs.
+
+#### Listen on local port
+
+Timelord uses the commands `--bind` and `--port` to specify the address and port to listen on. By default, it will listen to `127.0.0.1:19191`, if you need to modify this value, please add these two parameters when starting Timelord.
+
+#### Connect to BitcoinHD's RPC service
+
+You need a node that has been synchronized, and this node provides RPC service for Timelord to query the latest challenge. For how to configure the RPC service, please refer to the relevant instructions in the BitcoinHD repo.
+
+In Timelord, these parameters are related to RPC service connections:
+
+* `--rpc`: RPC endpoint, the default value is `http://127.0.0.1:18732`, assuming that the machine provides RPC service
+
+*log in with username and password*
+
+* `--rpc-user`: RPC service login user name
+
+* `--rpc-password`: RPC service login user password
+
+*login using cookie file*
+
+* `--use-cookie`: Specifies that the current login method is to use the cookie file, if this parameter is not specified, the user name and password will be used to log in
+
+* `--cookie`: Specify the path of the cookie file, if not specified, use the default path of the cookie file
+
+#### Specify the path of vdf_client
+
+After Timelord receives the certificate request, it will start Chia's vdf_client program to obtain the time certificate, so you need to tell Timelord the full path of the executable file.
+
+* `--vdf_client-path`: The full path of vdf_client, for example: `$HOME/workspace/chiavdf/src/vdf_client`, the default path is `$HOME/vdf_client`
 
 ## Windows
 

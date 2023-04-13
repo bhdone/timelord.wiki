@@ -18,10 +18,10 @@ In the current directory, you will find a subdirectory named `timelord`, which i
 
 The Timelord source code uses some third-party libraries, you can manually install these libraries in the system, but we recommend you use vcpkg to manage them.
 
-*cxxopts
-*plog
-*asio
-*jsoncpp
+* cxxopts
+* plog
+* asio
+* jsoncpp
 * fmt
 * curl
 

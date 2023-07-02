@@ -20,10 +20,11 @@ The Timelord source code uses some third-party libraries, you can manually insta
 
 * cxxopts
 * plog
-* asio
+* boost
 * jsoncpp
 * fmt
 * curl
+* sqlite3
 
 ### Prepare vcpkg
 

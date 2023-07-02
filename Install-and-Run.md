@@ -149,7 +149,7 @@ docker run --add-host host.docker.internal:host-gateway -p 127.0.0.1:19191:19191
      -it bhdone/timelord /timelord --rpc=http://host.docker.internal:18732 \
      --rpc-user=hello --rpc-password=world \
      --vdf_client-path=/vdf_client \
-     --bind=0.0.0.0 --port=19191
+     --bind=0.0.0.0 --port=19191 --web_service-addr=0.0.0.0
 ```
 
 # Speed test
